@@ -1,4 +1,5 @@
 import type { Category, ChoiceGroup } from '../domain/types';
+import { photo } from './images';
 
 /** ערכים לדוגמה. הוספת חברה, צבע או סוג נעשית כאן, בלי שינוי בעמודים. */
 export const groups = {
@@ -77,11 +78,11 @@ export const groups = {
 } satisfies Record<string, ChoiceGroup>;
 
 export const demoCategories: Category[] = [
-  { id: 'tallitot', name: 'טליתות', image: { type: 'art', art: 'tallit', tone: 'black' }, filters: [groups.brand, groups.stripes] },
-  { id: 'tallit-bags', name: 'כיסויים לטלית', image: { type: 'art', art: 'bag', tone: 'navy' }, filters: [groups.bagType] },
-  { id: 'books', name: 'ספרי קודש', image: { type: 'art', art: 'book', tone: 'burgundy' }, filters: [groups.bookType] },
-  { id: 'tallit-katan', name: 'טלית קטן', image: { type: 'art', art: 'tallit-katan', tone: 'black' }, filters: [groups.katanType] },
-  { id: 'atarot', name: 'עטרות לטליתות', image: { type: 'art', art: 'atara', tone: 'silver' }, filters: [groups.ataraType] },
-  { id: 'custom', name: 'הטבעה ורקמה', image: { type: 'art', art: 'emblem', tone: 'navy' }, filters: [groups.customSize, groups.customColor] },
-  { id: 'kippot', name: 'כיפות', image: { type: 'art', art: 'kippa', tone: 'black' }, filters: [groups.kippaType] },
+  { id: 'tallitot', name: 'טליתות', image: photo('tallit-stripes'), filters: [groups.brand, groups.stripes] },
+  { id: 'tallit-bags', name: 'כיסויים לטלית', image: photo('bag-velvet-burgundy'), filters: [groups.bagType] },
+  { id: 'books', name: 'ספרי קודש', image: photo('books-cabinet'), filters: [groups.bookType] },
+  { id: 'tallit-katan', name: 'טלית קטן', image: photo('tzitzit-white'), filters: [groups.katanType] },
+  { id: 'atarot', name: 'עטרות לטליתות', image: photo('embroidery-silver'), filters: [groups.ataraType] },
+  { id: 'custom', name: 'הטבעה ורקמה', image: photo('embossed-cover'), filters: [groups.customSize, groups.customColor] },
+  { id: 'kippot', name: 'כיפות', image: photo('kippot-table'), filters: [groups.kippaType] },
 ];

@@ -13,14 +13,12 @@ export interface ChoiceGroup {
   values: Choice[];
 }
 
-export type ArtKind =
-  | 'tallit' | 'bag' | 'book' | 'tallit-katan' | 'undershirt' | 'atara' | 'emblem' | 'kippa';
-export type ArtTone = 'white' | 'black' | 'navy' | 'blue' | 'silver' | 'burgundy';
-
-/** איור זמני, או תמונה אמיתית מתוך תיקיית public. */
-export type ProductImage =
-  | { type: 'art'; art: ArtKind; tone: ArtTone }
-  | { type: 'photo'; src: string; alt: string };
+export interface ProductImage {
+  src: string;
+  alt: string;
+  /** נקודת המיקוד בחיתוך, בתחביר object-position. */
+  position?: string;
+}
 
 export interface Category {
   id: string;

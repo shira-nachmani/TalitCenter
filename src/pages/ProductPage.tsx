@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Icon } from '../components/Icon';
 import { Price } from '../components/Price';
-import { ProductArt } from '../components/ProductArt';
+import { Photo } from '../components/Photo';
 import { QuantityInput } from '../components/QuantityInput';
 import { EmptyState, LoadError, Loading } from '../components/Status';
 import { usePageTitle } from '../components/usePageTitle';
@@ -13,15 +13,14 @@ import { useQuery } from '../state/useQuery';
 
 function Gallery({ product }: { product: Product }) {
   const [index, setIndex] = useState(0);
-  const image = product.images[index];
   return (
     <div className="gallery">
-      {image && <ProductArt image={image} label={`איור לדוגמה: ${product.name}`} eager />}
+      <div key={index} className="gallery-main"><Photo image={product.images[index]} eager tagged /></div>
       {product.images.length > 1 && (
         <div className="thumbs">
           {product.images.map((thumb, i) => (
             <button key={i} type="button" aria-label={`הצגת תמונה ${i + 1}`} aria-pressed={i === index} onClick={() => setIndex(i)}>
-              <ProductArt image={thumb} label="" />
+              <Photo image={thumb} decorative />
             </button>
           ))}
         </div>

@@ -1,7 +1,8 @@
 import { useCallback } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { Price } from '../components/Price';
-import { ProductArt } from '../components/ProductArt';
+import { Photo } from '../components/Photo';
+import { Reveal } from '../components/Reveal';
 import { EmptyState, LoadError, Loading } from '../components/Status';
 import { usePageTitle } from '../components/usePageTitle';
 import { filterProducts, readFilters, toggleFilter } from '../domain/filters';
@@ -10,10 +11,9 @@ import { useShopApi } from '../state/contexts';
 import { useQuery } from '../state/useQuery';
 
 function ProductCard({ product }: { product: Product }) {
-  const image = product.images[0];
   return (
-    <Link className={product.available ? 'card' : 'card is-sold-out'} to={`/product/${product.id}`}>
-      {image && <ProductArt image={image} label="" />}
+    <Link className={product.available ? 'card lift' : 'card lift is-sold-out'} to={`/product/${product.id}`}>
+      <Photo image={product.images[0]} decorative tagged />
       <h2>{product.name}</h2>
       <p className="card-price"><Price amount={product.price} /> <small>מחיר לדוגמה</small></p>
       {!product.available && <p className="sold-out">אזל מהמלאי</p>}
@@ -41,9 +41,15 @@ export function CategoryPage() {
   const hasFilters = Object.values(active).some((v) => v.length > 0);
 
   return (
-    <div className="container section">
-      <nav className="breadcrumb" aria-label="מיקום באתר"><Link to="/">דף הבית</Link> <span aria-hidden="true">‹</span> <span aria-current="page">{category.name}</span></nav>
-      <h1>{category.name}</h1>
+    <>
+      <div className="page-banner">
+        <div className="banner-photo"><Photo image={category.image} decorative eager /></div>
+        <div className="container">
+          <nav className="breadcrumb" aria-label="מיקום באתר"><Link to="/">דף הבית</Link> <span aria-hidden="true">‹</span> <span aria-current="page">{category.name}</span></nav>
+          <h1>{category.name}</h1>
+        </div>
+      </div>
+      <div className="container section">
       <div className="filters" role="group" aria-label="סינון מוצרים">
         {category.filters.map((group) => (
           <fieldset key={group.id}>
@@ -68,8 +74,9 @@ export function CategoryPage() {
       </div>
       {visible.length === 0 && <p className="status">לא נמצאו מוצרים שמתאימים לסינון.</p>}
       <ul className="product-grid">
-        {visible.map((p) => <li key={p.id}><ProductCard product={p} /></li>)}
+        {visible.map((p, i) => <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>)}
       </ul>
-    </div>
+      </div>
+    </>
   );
 }

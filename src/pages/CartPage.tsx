@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon';
 import { Price } from '../components/Price';
-import { ProductArt } from '../components/ProductArt';
+import { Photo } from '../components/Photo';
 import { QuantityInput } from '../components/QuantityInput';
 import { EmptyState, LoadError, Loading } from '../components/Status';
 import { usePageTitle } from '../components/usePageTitle';
@@ -13,10 +13,9 @@ import { useQuery } from '../state/useQuery';
 function CartRow({ item }: { item: QuotedLine }) {
   const cart = useCart();
   const name = item.product?.name ?? 'מוצר שאינו זמין';
-  const image = item.product?.images[0];
   return (
     <li className="cart-row">
-      <div className="cart-thumb">{image && <ProductArt image={image} label="" />}</div>
+      <div className="cart-thumb"><Photo image={item.product?.images[0]} decorative /></div>
       <div className="cart-info">
         <h2>{item.product ? <Link to={`/product/${item.product.id}`}>{name}</Link> : name}</h2>
         {item.optionLabels.length > 0 && <p className="muted">{item.optionLabels.join(' | ')}</p>}

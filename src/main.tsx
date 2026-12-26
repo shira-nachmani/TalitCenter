@@ -1,4 +1,5 @@
-import '@fontsource-variable/heebo';
+import '@fontsource-variable/assistant';
+import '@fontsource-variable/frank-ruhl-libre';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
