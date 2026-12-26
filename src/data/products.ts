@@ -39,23 +39,23 @@ function make(
 }
 
 export const demoProducts: Product[] = [
-  make('tallitot', 'tallit-classic', 'טלית צמר קלאסית', 420, ['tallit-draped', 'tallit-stripes'], {
+  make('tallitot', 'tallit-classic', 'טלית צמר קלאסית', 420, ['tallit-folded', 'tallit-draped'], {
     attributes: { brand: ['brand-a'] }, options: [only(groups.stripes, 'black', 'white'), tallitSize],
   }),
-  make('tallitot', 'tallit-light', 'טלית צמר קלה', 480, ['tallit-blue', 'tallit-row'], {
+  make('tallitot', 'tallit-light', 'טלית צמר קלה', 480, ['tallit-stripes', 'tallit-draped'], {
     attributes: { brand: ['brand-a'] }, options: [only(groups.stripes, 'black', 'blue'), tallitSize],
   }),
-  make('tallitot', 'tallit-silver', 'טלית צמר בפסי כסף', 560, ['tallit-black', 'tallit-row'], {
+  make('tallitot', 'tallit-silver', 'טלית צמר בפסי כסף', 560, ['tallit-black', 'tallit-stripes'], {
     attributes: { brand: ['brand-b'], stripes: ['silver'] }, options: [tallitSize],
   }),
-  make('tallitot', 'tallit-white', 'טלית צמר לבן על לבן', 530, ['tzitzit-white', 'tallit-folded'], {
+  make('tallitot', 'tallit-white', 'טלית צמר לבן על לבן', 530, ['tzitzit-white', 'tallit-draped'], {
     attributes: { brand: ['brand-b'], stripes: ['white'] }, options: [tallitSize], available: false,
   }),
 
   make('tallit-bags', 'bag-leather', 'כיסוי עור לטלית', 380, ['leather-brown'], {
     attributes: { type: ['leather'] }, options: [bagColor],
   }),
-  make('tallit-bags', 'bag-velvet', 'כיסוי קטיפה לטלית', 160, ['bag-velvet-blue', 'bag-velvet-navy'], {
+  make('tallit-bags', 'bag-velvet', 'כיסוי קטיפה לטלית', 160, ['bag-velvet-blue', 'bag-velvet-silver'], {
     attributes: { type: ['velvet'] }, options: [bagColor],
   }),
   make('tallit-bags', 'bag-faux', 'כיסוי דמוי עור לטלית', 190, ['leather-burgundy'], {
@@ -74,11 +74,11 @@ export const demoProducts: Product[] = [
   make('books', 'siddur-leather-pocket', 'סידור עור בגודל כיס', 140, ['siddur-burgundy'], {
     attributes: { type: ['leather-siddur'] },
   }),
-  make('books', 'siddur-simchonim', 'סידור שמחונים', 45, ['books-shelf', 'books-cabinet'], {
+  make('books', 'siddur-simchonim', 'סידור שמחונים', 45, ['books-shelf'], {
     attributes: { type: ['simchonim'] },
   }),
 
-  make('tallit-katan', 'katan-wool', 'טלית קטן מצמר', 120, ['tzitzit-wool', 'tzitzit-white'], {
+  make('tallit-katan', 'katan-wool', 'טלית קטן מצמר', 120, ['tzitzit-white', 'tallit-katan'], {
     attributes: { type: ['wool'] }, options: [katanSize],
   }),
   make('tallit-katan', 'katan-regular', 'טלית קטן רגיל', 65, ['tallit-katan'], {
@@ -91,17 +91,17 @@ export const demoProducts: Product[] = [
   make('atarot', 'atara-swarovski', 'עטרה סברובסקי מקורי', 690, ['crystals'], {
     attributes: { type: ['swarovski'] }, options: [ataraColor],
   }),
-  make('atarot', 'atara-velvet', 'עטרת קטיפה', 130, ['embroidery-silver', 'atara-antique'], {
+  make('atarot', 'atara-velvet', 'עטרת קטיפה', 130, ['embroidery-silver'], {
     attributes: { type: ['velvet'] },
   }),
   make('atarot', 'atara-crystal', 'עטרה קריסטל', 290, ['crystals-close'], {
     attributes: { type: ['crystal'] }, options: [ataraColor],
   }),
 
-  make('custom', 'embroidery-bag', 'רקמה על כיסוי טלית', 90, ['embroidery-machine', 'bag-velvet-burgundy'], {
+  make('custom', 'embroidery-bag', 'רקמה על כיסוי טלית', 90, ['bag-velvet-silver', 'bag-velvet-burgundy'], {
     options: [groups.customSize, groups.customColor],
   }),
-  make('custom', 'embossing-leather', 'הטבעה על עור', 75, ['leather-burgundy', 'leather-brown'], {
+  make('custom', 'embossing-leather', 'הטבעה על עור', 75, ['leather-embossed', 'leather-brown'], {
     options: [groups.customSize, only(groups.customColor, 'silver', 'white')],
   }),
   make('custom', 'embossing-book', 'הטבעה על כריכת ספר', 40, ['embossed-cover'], {

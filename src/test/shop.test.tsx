@@ -24,6 +24,31 @@ describe('האתר', () => {
     expect(screen.getByRole('note').textContent).toBe(DEMO_NOTICE);
   });
 
+  it('"דף הבית" גולל לראש העמוד, וגם חוזר אליו מעמוד אחר', async () => {
+    const user = open('/#about');
+    const scroll = vi.mocked(window.scrollTo);
+    const nav = screen.getByRole('navigation', { name: 'ניווט ראשי' });
+    scroll.mockClear();
+    await user.click(within(nav).getByRole('link', { name: 'דף הבית' }));
+    expect(scroll).toHaveBeenCalledWith({ top: 0 });
+    expect(screen.getByTestId('location').textContent).toBe('/');
+
+    await user.click(screen.getByRole('link', { name: /סל קניות/ }));
+    scroll.mockClear();
+    await user.click(within(nav).getByRole('link', { name: 'דף הבית' }));
+    expect(scroll).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    expect(await screen.findByRole('region', { name: 'קטגוריות החנות' })).toBeDefined();
+  });
+
+  it('יצירת קשר כוללת טלפון ודוא"ל בלבד, בלי קישורים, ובאודות שלושה סניפים', () => {
+    open('/');
+    const contact = screen.getByRole('region', { name: 'יצירת קשר' });
+    expect(within(contact).getAllByRole('term').map((t) => t.textContent)).toEqual(['טלפון', 'דוא"ל']);
+    expect(within(contact).queryByRole('link')).toBeNull();
+    expect(within(screen.getByRole('region', { name: 'אודות' })).getAllByRole('link').map((a) => a.getAttribute('href')))
+      .toEqual(['tel:036167090', 'tel:025023828', 'tel:025003011']);
+  });
+
   it('הסינון מצמצם מוצרים ונשמר בכתובת', async () => {
     const user = open('/category/kippot');
     await user.click(await screen.findByRole('checkbox', { name: 'כותנה' }));

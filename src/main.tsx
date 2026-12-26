@@ -1,5 +1,6 @@
-import '@fontsource-variable/assistant';
-import '@fontsource-variable/frank-ruhl-libre';
+import '@fontsource/alef/400.css';
+import '@fontsource/alef/700.css';
+import '@fontsource/suez-one/400.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';

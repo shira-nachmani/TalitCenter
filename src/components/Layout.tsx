@@ -7,8 +7,9 @@ import { useCart, useShopApi } from '../state/contexts';
 import { useQuery } from '../state/useQuery';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
+import { useActiveSection } from './useActiveSection';
 
-function CategoryMenu({ categories }: { categories: Category[] }) {
+function CategoryMenu({ categories, active }: { categories: Category[]; active: boolean }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -24,7 +25,7 @@ function CategoryMenu({ categories }: { categories: Category[] }) {
 
   return (
     <div className="category-menu" onBlur={onBlur} onKeyDown={onKeyDown}>
-      <button ref={button} type="button" aria-expanded={open} aria-controls="category-menu" onClick={() => setOpen(!open)}>
+      <button ref={button} type="button" className={active ? 'active' : undefined} aria-expanded={open} aria-controls="category-menu" onClick={() => setOpen(!open)}>
         קטגוריות <Icon name="down" />
       </button>
       <ul id="category-menu" hidden={!open}>
@@ -40,6 +41,16 @@ function Header({ categories }: { categories: Category[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const count = countItems(useCart().lines);
   const closeMenu = () => setMenuOpen(false);
+  const { pathname } = useLocation();
+  const section = useActiveSection(pathname);
+  const mark = (id: string) => (section === id ? { className: 'active', 'aria-current': 'location' as const } : {});
+
+  // בדף הבית הכתובת אינה מתחלפת, ולכן הגלילה נעשית כאן. מעמוד אחר היא נעשית ב-useRouteFocus.
+  // החלקות נקבעת ב-CSS (scroll-behavior), ומתבטלת כשהתנועה מופחתת.
+  function goHome() {
+    closeMenu();
+    if (pathname === '/') window.scrollTo({ top: 0 });
+  }
 
   return (
     <header className="header" onKeyDown={(e) => { if (e.key === 'Escape') closeMenu(); }}>
@@ -47,10 +58,10 @@ function Header({ categories }: { categories: Category[] }) {
       <div className="container header-row">
         <Link to="/" className="logo-link" aria-label="טלית סנטר, לדף הבית" onClick={closeMenu}><Logo alt="" /></Link>
         <nav className="desktop-nav" aria-label="ניווט ראשי">
-          <NavLink to="/" end>דף הבית</NavLink>
-          <CategoryMenu categories={categories} />
-          <Link to="/#about">אודות</Link>
-          <Link to="/#contact">יצירת קשר</Link>
+          <Link to="/" {...mark('home')} onClick={goHome}>דף הבית</Link>
+          <CategoryMenu categories={categories} active={section === 'categories'} />
+          <Link to="/#about" {...mark('about')}>אודות</Link>
+          <Link to="/#contact" {...mark('contact')}>יצירת קשר</Link>
         </nav>
         <Link to="/cart" className="cart-link" aria-label={`סל קניות, פריטים בסל: ${count}`} onClick={closeMenu}>
           <Icon name="bag" />
@@ -66,9 +77,9 @@ function Header({ categories }: { categories: Category[] }) {
       </div>
       <nav id="mobile-menu" className="mobile-nav" aria-label="ניווט ראשי, נייד" hidden={!menuOpen}>
         <div className="container">
-          <NavLink to="/" end onClick={closeMenu}>דף הבית</NavLink>
-          <Link to="/#about" onClick={closeMenu}>אודות</Link>
-          <Link to="/#contact" onClick={closeMenu}>יצירת קשר</Link>
+          <Link to="/" {...mark('home')} onClick={goHome}>דף הבית</Link>
+          <Link to="/#about" {...mark('about')} onClick={closeMenu}>אודות</Link>
+          <Link to="/#contact" {...mark('contact')} onClick={closeMenu}>יצירת קשר</Link>
           <p>קטגוריות</p>
           <div className="mobile-categories">
             {categories.map((c) => <NavLink key={c.id} to={`/category/${c.id}`} onClick={closeMenu}>{c.name}</NavLink>)}
