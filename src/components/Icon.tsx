@@ -5,6 +5,8 @@ const paths = {
   forward: 'M19 12H5m6-6-6 6 6 6',
   down: 'm6 9 6 6 6-6',
   check: 'm5 12 5 5 9-10',
+  play: 'M8 5l11 7-11 7Z',
+  pause: 'M9 6v12M15 6v12',
   trash: 'M5 7h14M10 7V5h4v2m-7 0 1 12h8l1-12',
 };
 

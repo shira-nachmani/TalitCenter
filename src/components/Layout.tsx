@@ -8,6 +8,7 @@ import { useQuery } from '../state/useQuery';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
 import { useActiveSection } from './useActiveSection';
+import { useScrolled } from './useScrolled';
 
 function CategoryMenu({ categories, active }: { categories: Category[]; active: boolean }) {
   const [open, setOpen] = useState(false);
@@ -43,6 +44,9 @@ function Header({ categories }: { categories: Category[] }) {
   const closeMenu = () => setMenuOpen(false);
   const { pathname } = useLocation();
   const section = useActiveSection(pathname);
+  const scrolled = useScrolled();
+  // מעל הפתיח הסרגל שקוף. בגלילה, בתפריט פתוח ובשאר העמודים הוא כחול כהה.
+  const clear = pathname === '/' && !scrolled && !menuOpen;
   const mark = (id: string) => (section === id ? { className: 'active', 'aria-current': 'location' as const } : {});
 
   // בדף הבית הכתובת אינה מתחלפת, ולכן הגלילה נעשית כאן. מעמוד אחר היא נעשית ב-useRouteFocus.
@@ -53,7 +57,7 @@ function Header({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <header className="header" onKeyDown={(e) => { if (e.key === 'Escape') closeMenu(); }}>
+    <header className={clear ? 'header is-clear' : 'header'} onKeyDown={(e) => { if (e.key === 'Escape') closeMenu(); }}>
       <p className="demo-notice" role="note">{DEMO_NOTICE}</p>
       <div className="container header-row">
         <Link to="/" className="logo-link" aria-label="טלית סנטר, לדף הבית" onClick={closeMenu}><Logo alt="" /></Link>

@@ -4,6 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { DEMO_NOTICE } from '../config';
+import { Hero } from '../pages/HomePage';
 import { demoShopApi } from '../services/demoShopApi';
 
 function Location() {
@@ -47,6 +48,14 @@ describe('האתר', () => {
     expect(within(contact).queryByRole('link')).toBeNull();
     expect(within(screen.getByRole('region', { name: 'אודות' })).getAllByRole('link').map((a) => a.getAttribute('href')))
       .toEqual(['tel:036167090', 'tel:025023828', 'tel:025003011']);
+  });
+
+  it('כשיש הסרטה היא מחליפה את הלוגו בפתיח, ואפשר לעצור אותה', async () => {
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    render(<MemoryRouter><Hero video={{ src: '/hero.mp4', poster: '/hero.webp' }} /></MemoryRouter>);
+    expect(screen.queryByRole('img', { name: 'הלוגו של טלית סנטר' })).toBeNull();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'עצירת ההסרטה' }));
+    expect(pause).toHaveBeenCalled();
   });
 
   it('הסינון מצמצם מוצרים ונשמר בכתובת', async () => {

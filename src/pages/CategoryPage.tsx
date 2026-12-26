@@ -12,7 +12,7 @@ import { useQuery } from '../state/useQuery';
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <Link className={product.available ? 'card lift' : 'card lift is-sold-out'} to={`/product/${product.id}`}>
+    <Link className={product.available ? 'card' : 'card is-sold-out'} to={`/product/${product.id}`}>
       <Photo image={product.images[0]} decorative tagged />
       <h2>{product.name}</h2>
       <p className="card-price"><Price amount={product.price} /> <small>מחיר לדוגמה</small></p>
